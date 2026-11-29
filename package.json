@@ -1,10 +1,8 @@
 {
   "name": "privacycord",
   "private": true,
-  "workspaces": ["server", "client"],
   "scripts": {
-    "dev:server": "node server/index.mjs",
-    "dev:client": "vite client",
-    "dev": "npm run dev:server & npm run dev:client"
+    "build": "npm install --prefix server && npm install --prefix client && npm run build --prefix client",
+    "start": "npm start --prefix server"
   }
 }
