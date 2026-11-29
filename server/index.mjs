@@ -1,12 +1,21 @@
 import Fastify from 'fastify';
 import wsPlugin from '@fastify/websocket';
+import fastifyStatic from '@fastify/static';
 import argon2 from 'argon2';
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
 import { db } from './db.mjs';
 import { sodium, randId } from './crypto.mjs';
 import { attachWs } from './ws.mjs';
 
+const __dirname = dirname(fileURLToPath(import.meta.url));
+
 const app = Fastify({ logger: false, disableRequestLogging: true });
 await app.register(wsPlugin);
+await app.register(fastifyStatic, {
+  root: join(__dirname, '..', 'client', 'dist'),
+  prefix: '/',
+});
 
 app.post('/register', async (req, reply) => {
   const {
@@ -95,5 +104,5 @@ app.get('/challenge', async () => ({
 }));
 
 attachWs(app);
-await app.listen({ port: 8787, host: '0.0.0.0' });
-console.log('privacycord up on :8787');
+await app.listen({ port: process.env.PORT || 8787, host: '0.0.0.0' });
+console.log('privacycord up on :' + (process.env.PORT || 8787));
