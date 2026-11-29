@@ -1,0 +1,11 @@
+{
+  "name": "pc-server",
+  "type": "module",
+  "dependencies": {
+    "fastify": "^4.28.1",
+    "@fastify/websocket": "^10.0.1",
+    "better-sqlite3": "^11.3.0",
+    "libsodium-wrappers": "^0.7.13",
+    "argon2": "^0.41.1"
+  }
+}
