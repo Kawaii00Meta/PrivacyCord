@@ -2,7 +2,7 @@ import { sodium, b64, unb64 } from './crypto.js';
 
 export const api = {
   async register(body) {
-    const r = await fetch('/api/register', {
+    const r = await fetch('/register', {
       method: 'POST', headers: {'content-type':'application/json'},
       body: JSON.stringify(body),
     });
@@ -10,7 +10,7 @@ export const api = {
     return r.json();
   },
   async login(username, passphrase) {
-    const r = await fetch('/api/login', {
+    const r = await fetch('/login', {
       method: 'POST', headers: {'content-type':'application/json'},
       body: JSON.stringify({ username, passphrase }),
     });
@@ -18,15 +18,16 @@ export const api = {
     return r.json();
   },
   async challenge() {
-    return (await fetch('/api/challenge')).json();
+    return (await fetch('/challenge')).json();
   },
   async history(channelId) {
-    return (await fetch(`/api/channel/${channelId}/history`)).json();
+    return (await fetch(`/channel/${channelId}/history`)).json();
   },
 };
 
 export function connectWs(userId, signSec, onMsg) {
-  const ws = new WebSocket(`ws://${location.host}/ws`);
+  const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  const ws = new WebSocket(`${proto}//${location.host}/ws`);
   ws.binaryType = 'arraybuffer';
   ws.onopen = async () => {
     const { challenge } = await api.challenge();
